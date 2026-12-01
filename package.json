@@ -1,0 +1,43 @@
+{
+  "name": "wisp-browser",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "license": "MIT",
+  "description": "Wisp (Beta) — Pure-Rust + WebView2 Personal AI Chromium Browser with isolated profiles, autonomous bots/swarms, 36 MCP tools, AdBlock, Data Saver, VPN, and DPAPI Vault",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build:rust": "cargo build --manifest-path rust/Cargo.toml --workspace",
+    "build:rust:release": "cargo build --manifest-path rust/Cargo.toml --release --workspace",
+    "test:rust:cargo": "cargo test --manifest-path rust/Cargo.toml --workspace",
+    "test:rust": "node --test --test-concurrency=1 tests-rust/*.test.mjs",
+    "bench:datasaver:rust": "node scripts/bench-datasaver-rust.mjs",
+    "bench:compare": "node scripts/bench-compare-browsers.mjs",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:preload": "tsc -p tsconfig.preload.json && node -e \"const fs=require('fs');if(fs.existsSync('dist/main/preload.js'))fs.renameSync('dist/main/preload.js','dist/main/preload.cjs');\"",
+    "build:renderer": "vite build",
+    "build": "npm.cmd run build:main && npm.cmd run build:preload && npm.cmd run build:renderer",
+    "start": "electron .",
+    "start:headless": "electron . --headless",
+    "cli": "node dist/cli/cli.js",
+    "mcp": "node dist/mcp/server.js",
+    "test:m1": "node --test tests/m1.test.mjs",
+    "test:security": "node --test tests/security.test.mjs",
+    "test:vpn": "node --test tests/vpn.test.mjs",
+    "test:efficiency": "node --test tests/efficiency.test.mjs",
+    "test:ai": "node --test tests/ai.test.mjs",
+    "test:all": "node --test tests/*.test.mjs",
+    "bench:datasaver": "node scripts/bench-datasaver.mjs",
+    "bench:compare": "node scripts/bench-compare-browsers.mjs"
+  },
+  "dependencies": {
+    "@ghostery/adblocker": "^2.20.3",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "electron": "^45.5.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

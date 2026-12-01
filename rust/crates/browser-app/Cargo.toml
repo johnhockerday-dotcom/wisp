@@ -1,0 +1,39 @@
+[package]
+name = "browser-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ai-browser"
+path = "src/main.rs"
+
+[dependencies]
+browser-core = { path = "../browser-core" }
+browser-platform = { path = "../browser-platform" }
+browser-services = { path = "../browser-services" }
+axum.workspace = true
+tokio.workspace = true
+tao.workspace = true
+webview2-com.workspace = true
+windows-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+chrono.workspace = true
+url.workspace = true
+rand.workspace = true
+subtle.workspace = true
+hex.workspace = true
+base64.workspace = true
+thiserror.workspace = true
+regex.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }

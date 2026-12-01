@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "wisp-browser": {
+      "_note": "For debug builds, point command to rust/target/debug/ai-browser-mcp.exe",
+      "command": "rust/target/release/ai-browser-mcp.exe",
+      "args": [],
+      "env": {
+        "AIBROWSER_TOKEN": "<paste-agent-token>",
+        "AIBROWSER_PORT": "47831"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+name: Wisp Windows CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust-and-node-checks:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain (stable MSVC)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo registry and build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin/
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            rust/target/
+          key: ${{ runner.os }}-cargo-${{ hashFiles('rust/Cargo.lock') }}
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build Rust workspace (debug)
+        run: cargo build --manifest-path rust/Cargo.toml --workspace
+
+      - name: Run Cargo workspace unit & integration tests
+        run: cargo test --manifest-path rust/Cargo.toml --workspace
+
+      - name: Syntax-check Node test suites & benchmark scripts
+        shell: pwsh
+        run: |
+          Get-ChildItem scripts/*.mjs, tests-rust/*.test.mjs | ForEach-Object {
+            Write-Host "Checking $($_.FullName)"
+            node --check $_.FullName
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }

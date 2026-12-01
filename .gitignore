@@ -1,0 +1,29 @@
+# Rust build outputs & artifacts
+rust/target/
+**/*.rs.bk
+*.pdb
+
+# Node / legacy Electron build outputs
+node_modules/
+dist/
+out/
+coverage/
+.tmp/
+
+# Local runtime data, secrets & credentials
+.env
+.env.*
+credentials.enc.json
+control-endpoint.json
+passwords-meta.json
+*.dpapi.json
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Temporary binaries, logs & OS metadata
+*.log
+*.prev-*.exe
+.DS_Store
+Thumbs.db

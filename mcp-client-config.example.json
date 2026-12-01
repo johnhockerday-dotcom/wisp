@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ai-chromium-browser": {
+      "command": "node",
+      "args": ["dist/mcp/server.js"],
+      "env": {
+        "AIBROWSER_TOKEN": "<paste-agent-token>",
+        "AIBROWSER_PORT": "47831"
+      }
+    }
+  }
+}

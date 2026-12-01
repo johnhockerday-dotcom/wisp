@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Chromium Browser</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="chrome-top">
+        <div id="tab-bar"></div>
+        <div id="nav-bar"></div>
+        <div id="approval-banner" class="is-hidden" role="alert"></div>
+        <div id="error-strip" class="is-hidden" role="status"></div>
+      </header>
+
+      <main id="workspace">
+        <section id="web-viewport" aria-label="Web content viewport">
+          <div id="viewport-placeholder" class="viewport-placeholder">
+            <div class="placeholder-card">
+              <h2>Isolated AI Chromium Browser</h2>
+              <p>Select a profile, open a tab, or enter a URL above to browse.</p>
+            </div>
+          </div>
+        </section>
+
+        <aside id="side-drawer" class="is-closed" aria-label="Browser tools drawer">
+          <div id="drawer-tabs" class="drawer-tabs"></div>
+          <div id="drawer-content" class="drawer-content"></div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
