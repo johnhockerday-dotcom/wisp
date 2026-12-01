@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/branding/wisp-logo.png" alt="Wisp Browser Logo" width="128" />
   <h1>Wisp</h1>
-  <p><strong>A fast, pure-Rust, Windows-native personal AI Chromium browser — built for isolated browsing, autonomous bots &amp; swarms, and tight privacy control.</strong></p>
+  <p><strong>A fast, pure-Rust, Windows-native AI Chromium browser designed for both headless AI automation and desktop GUI browsing — connect and use your own AI subscriptions, autonomous bots, and privacy tools in one lightweight workspace.</strong></p>
 
   <p>
     <img src="https://img.shields.io/badge/release-v0.1.0--beta.1-0ea5e9?style=flat-square" alt="Release Beta" />
@@ -19,6 +19,7 @@
     <a href="#benchmarks-vs-chrome--edge">Benchmarks</a> •
     <a href="#quick-start">Quick Start</a> •
     <a href="#cli-http-api--mcp-36-tools">CLI &amp; MCP</a> •
+    <a href="#roadmap">Roadmap</a> •
     <a href="#beta-status--verification">Beta Status</a>
   </p>
 </div>
@@ -32,10 +33,18 @@
 
 ## About Wisp
 
-**Wisp** is a personal AI desktop browser written from the ground up in **Rust** (`tao` + `webview2-com` + `tokio` + `axum` + `boringtun` + Brave `adblock-rust` + native Win32 DPAPI) around Microsoft's **Edge WebView2 (Chromium)** runtime.
+**Wisp** is a personal AI Chromium browser written from the ground up in **Rust** (`tao` + `webview2-com` + `tokio` + `axum` + `boringtun` + Brave `adblock-rust` + native Win32 DPAPI) around Microsoft's **Edge WebView2 (Chromium)** runtime.
+
+It is purpose-built for **both** interactive **desktop GUI browsing** and **`--headless` AI automation**: external AI agents, scripts, and orchestrators can control isolated tabs and DOM workflows via Chrome DevTools Protocol, the JSON CLI, or **36 stdio MCP tools** without even opening a window — while humans get a responsive, themed Chromium browser with a custom Start Page, AI sidebar, and full-screen Wisp AI workspace.
+
+**Bring Your Own AI Subscriptions — Zero Lock-In:** Rather than forcing you onto a separate proprietary subscription, Wisp connects directly to the **AI subscriptions and models you already use**:
+* **Desktop AI CLIs**: Claude Code CLI, OpenAI Codex CLI, Antigravity CLI, Gemini CLI, or custom CLI binaries
+* **Web Subscriptions**: Sign in inside your isolated profile to Claude.ai, ChatGPT, or Gemini
+* **APIs & Local Models**: DPAPI-encrypted OpenAI / Anthropic API keys, Ollama, or local OpenAI-compatible servers
 
 Instead of bundling another 500+ MB Electron/Node shell, Wisp compiles to a **`20.22 MB`** native Windows executable (`38.67 MB` full standalone bundle including CLI, MCP server, and theme assets) whose Rust host process consumes just **`6.1–6.8 MB` of Private Working Set RAM** while pairing modern Chromium speed (`31.1` on Speedometer 3.1) with:
 
+* **Dual Headless & GUI Architecture** (`ai-browser.exe` headed desktop UI + `--headless` STA Chromium host)
 * True OS-enforced **multi-profile storage isolation**
 * Zero-step **local AI CLI, API & web-subscription connections** with live usage rings
 * **"The Wisp"** master orchestrator, **autonomous bots**, **cron/interval schedules**, and **multi-bot swarms**
@@ -196,6 +205,21 @@ $lnk.Save()
 ├── tests-rust/                    # 11 Node end-to-end integration test suites (67 tests)
 └── src/ & tests/                  # Earlier Electron 45 prototype kept for reference
 ```
+
+---
+
+## Roadmap
+
+Planned milestones on the path from Public Beta (`v0.1.0-beta.1`) to a full personal AI workspace:
+
+| Milestone | Status | Planned Capabilities |
+| :--- | :---: | :--- |
+| **1. Office Apps** | Planned | Built-in documents, spreadsheets, and presentations workspace integrated cleanly into isolated profiles |
+| **2. Cloud Storage** | Planned | Integrated personal cloud drive and encrypted file sync accessible to you and permitted bots |
+| **3. E-mail** | Planned | Privacy-first integrated email client with per-profile isolation and optional AI triage & drafting |
+| **4. Calendar** | Planned | Unified calendar and reminders connected directly with Wisp's autonomous bots and Task Scheduler |
+| **5. Private Search Engine** | Planned | Zero-tracking private search experience built natively into Wisp without third-party profiling |
+| **6. Basic Integrated AI Assistant** | Planned | Lightweight built-in out-of-the-box assistant alongside your own connected AI subscriptions |
 
 ---
 
