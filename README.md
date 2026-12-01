@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/branding/wisp-logo.png" alt="Wisp Browser Logo" width="128" />
   <h1>Wisp</h1>
-  <p><strong>A fast, pure-Rust, Windows-native AI Chromium browser designed for both headless AI automation and desktop GUI browsing — connect and use your own AI subscriptions, autonomous bots, and privacy tools in one lightweight workspace.</strong></p>
+  <p><strong>A fast, pure-Rust, Windows-native AI Chromium browser inspired by the open-source ArtCraft Suite — designed for both headless AI automation and desktop GUI browsing with your own AI subscriptions.</strong></p>
 
   <p>
     <img src="https://img.shields.io/badge/release-v0.1.0--beta.1-0ea5e9?style=flat-square" alt="Release Beta" />
@@ -34,6 +34,8 @@
 ## About Wisp
 
 **Wisp** is a personal AI Chromium browser written from the ground up in **Rust** (`tao` + `webview2-com` + `tokio` + `axum` + `boringtun` + Brave `adblock-rust` + native Win32 DPAPI) around Microsoft's **Edge WebView2 (Chromium)** runtime.
+
+> **Inspiration:** Wisp is inspired by the **[ArtCraft Suite](https://github.com/storytold)** and its open-source, local-first native Rust desktop and MCP automation philosophy — bringing that same spirit of fast, subscription-free software and AI-controllable workflows to everyday browsing and personal productivity.
 
 It is purpose-built for **both** interactive **desktop GUI browsing** and **`--headless` AI automation**: external AI agents, scripts, and orchestrators can control isolated tabs and DOM workflows via Chrome DevTools Protocol, the JSON CLI, or **36 stdio MCP tools** without even opening a window — while humans get a responsive, themed Chromium browser with a custom Start Page, AI sidebar, and full-screen Wisp AI workspace.
 
