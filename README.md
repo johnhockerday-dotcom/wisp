@@ -220,6 +220,20 @@ Planned milestones on the path from Public Beta (`v0.1.0-beta.1`) to a full pers
 | **4. Calendar** | Planned | Unified calendar and reminders connected directly with Wisp's autonomous bots and Task Scheduler |
 | **5. Private Search Engine** | Planned | Zero-tracking private search experience built natively into Wisp without third-party profiling |
 | **6. Basic Integrated AI Assistant** | Planned | Lightweight built-in out-of-the-box assistant alongside your own connected AI subscriptions |
+| **7. Token Usage Reduction ("Token Saver")** | Planned | Compact page distillation & indexed refs, DOM diff/delta reads for headless & bot loops, 0-token deterministic macro replay for repeat schedules, tiered local-first model routing, prompt-cache prefix ordering + content-hash caching, automatic chat/swarm compaction, and navbar Token Saver / quota guardrails |
+
+### Additional Planned Enhancements
+
+| Enhancement | Summary |
+| :--- | :--- |
+| **Encrypted Local Knowledge Base & Local RAG** | Index saved web clips, Office docs, emails, and notes locally so connected AI models and bots can search with citations privately |
+| **Visual Bot Macro & Action Recorder** | Record live browser clicks, form inputs, and waits in the GUI and compile them into deterministic reusable Skills & Bot workflows |
+| **End-to-End Encrypted Cross-Device Sync** | Zero-knowledge encrypted sync for isolated profiles, themes, bookmarks, vault credentials, bots, and schedules |
+| **Workspace Profiles & Session Snapshots** | One-click task workspaces with pinned tab groups, dedicated VPN/proxy rules, and isolated Office/Mail/Storage scopes |
+| **Signed Installers, Auto-Updater & Winget** | Authenticode-signed MSI/MSIX installers, automatic delta updates, and `winget install` packaging |
+| **RSS / Read-Later & Clean Reader Mode** | Distraction-free reader view plus offline RSS/Atom digests that `"The Wisp"` can summarize on schedule |
+| **Playwright / WebDriver Compatibility Mode** | Optional Playwright-compatible WebSocket / WebDriver endpoint alongside Wisp's 36 native MCP tools |
+| **Sandboxed Plugin / Extension SDK** | Community UI panel & bot-skill SDK with declarative permission manifests enforced like scoped agents |
 
 ---
 
