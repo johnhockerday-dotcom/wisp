@@ -190,11 +190,11 @@ impl AdblockManager {
         let _ = fs::create_dir_all(&self.cache_dir);
         let serialized = engine.serialize();
         let dat_tmp = self.cache_dir.join(format!("engine.{}.dat.tmp", std::process::id()));
-        if fs::write(&dat_tmp, &serialized).is_ok() {
-            if fs::rename(&dat_tmp, &self.cache_dat_path).is_err() {
-                let _ = fs::remove_file(&dat_tmp);
-                let _ = fs::write(&self.cache_dat_path, &serialized);
-            }
+        if fs::write(&dat_tmp, &serialized).is_ok()
+            && fs::rename(&dat_tmp, &self.cache_dat_path).is_err()
+        {
+            let _ = fs::remove_file(&dat_tmp);
+            let _ = fs::write(&self.cache_dat_path, &serialized);
         }
         let meta = EngineCacheMetadata {
             hash: hash.to_string(),
@@ -207,11 +207,11 @@ impl AdblockManager {
             let meta_tmp = self
                 .cache_dir
                 .join(format!("engine-meta.{}.json.tmp", std::process::id()));
-            if fs::write(&meta_tmp, &meta_json).is_ok() {
-                if fs::rename(&meta_tmp, &self.cache_meta_path).is_err() {
-                    let _ = fs::remove_file(&meta_tmp);
-                    let _ = fs::write(&self.cache_meta_path, &meta_json);
-                }
+            if fs::write(&meta_tmp, &meta_json).is_ok()
+                && fs::rename(&meta_tmp, &self.cache_meta_path).is_err()
+            {
+                let _ = fs::remove_file(&meta_tmp);
+                let _ = fs::write(&self.cache_meta_path, &meta_json);
             }
         }
     }
@@ -337,7 +337,7 @@ impl AdblockManager {
             let entry = guard
                 .profiles
                 .entry(profile_id.to_string())
-                .or_insert_with(ProfileAdblockConfig::default);
+                .or_default();
 
             if let Some(enabled) = req.enabled {
                 entry.enabled = enabled;

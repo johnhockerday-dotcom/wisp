@@ -59,6 +59,9 @@ use windows::Win32::UI::WindowsAndMessaging::{
 
 const CHROME_HTML: &str = include_str!("../ui/chrome.html");
 
+type EnvWaiter = Box<dyn FnOnce(Result<ICoreWebView2Environment, ControlError>)>;
+type TabReadyCallback = Rc<RefCell<Option<Box<dyn FnOnce(Result<Tab, ControlError>)>>>>;
+
 #[derive(Clone)]
 pub struct WebViewServices {
     pub vpn: Arc<VpnManager>,
@@ -98,7 +101,7 @@ struct WebViewHostState {
     chrome_controller: Option<ICoreWebView2Controller>,
     chrome_webview: Option<ICoreWebView2>,
     envs_by_profile: HashMap<String, ICoreWebView2Environment>,
-    pending_env_waiters: HashMap<String, Vec<Box<dyn FnOnce(Result<ICoreWebView2Environment, ControlError>)>>>,
+    pending_env_waiters: HashMap<String, Vec<EnvWaiter>>,
     tabs: HashMap<String, TabComEntry>,
     active_profile_id: String,
     services: WebViewServices,
@@ -849,7 +852,7 @@ impl WebViewHostState {
         let env_clone = env.clone();
         let tab_id_clone = tab_id.clone();
         let profile_id_clone = profile_id.clone();
-        let on_done_cell: Rc<RefCell<Option<Box<dyn FnOnce(Result<Tab, ControlError>)>>>> =
+        let on_done_cell: TabReadyCallback =
             Rc::new(RefCell::new(Some(Box::new(on_done))));
         let on_done_cb = Rc::clone(&on_done_cell);
 

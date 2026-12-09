@@ -330,7 +330,7 @@ pub enum UiCommand {
         tx: oneshot::Sender<Result<Option<(String, String)>, ControlError>>,
     },
     EmitStateChanged {
-        snapshot: SessionSnapshot,
+        snapshot: Box<SessionSnapshot>,
     },
     SendChromeMessage {
         json: String,

@@ -39,6 +39,9 @@ jobs:
       - name: Build Rust workspace (debug)
         run: cargo build --manifest-path rust/Cargo.toml --workspace
 
+      - name: Run Cargo Clippy (zero warnings)
+        run: cargo clippy --manifest-path rust/Cargo.toml --workspace --all-targets -- -D warnings
+
       - name: Run Cargo workspace unit & integration tests
         run: cargo test --manifest-path rust/Cargo.toml --workspace
 

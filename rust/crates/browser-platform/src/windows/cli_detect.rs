@@ -681,7 +681,7 @@ pub fn read_codex_live_quota_snapshot() -> Option<AiProviderQuotaCard> {
     if files.is_empty() {
         return None;
     }
-    files.sort_by(|a, b| b.0.cmp(&a.0));
+    files.sort_by_key(|a| std::cmp::Reverse(a.0));
 
     let now = Utc::now();
     for (_, path) in files.into_iter().take(15) {
@@ -829,7 +829,7 @@ pub fn read_claude_local_usage_snapshot() -> Option<AiProviderQuotaCard> {
     if files.is_empty() {
         return None;
     }
-    files.sort_by(|a, b| b.0.cmp(&a.0));
+    files.sort_by_key(|a| std::cmp::Reverse(a.0));
 
     let now = Utc::now();
     let mut tokens_5h = 0u64;

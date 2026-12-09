@@ -9,7 +9,9 @@ use browser_core::security::{
     classify_action_risk, AgentRegistry, ApprovalManager, AuditLogInput, AuditLogger,
     CreateApprovalInput, RiskActionKind, RiskClassificationInput, UpdateAgentGrantsPatch,
 };
-use crate::mcp_servers::{build_windows_tokio_command, invoke_mcp_tool, McpServerManager};
+use crate::mcp_servers::{
+    build_windows_tokio_command, invoke_mcp_tool, McpServerManager, ResolvedMcpServer,
+};
 use browser_core::types::{
     ActionCategory, AgentPrincipal, AiChatMessage, AiChatRole, AiProviderType, ApprovalStatus,
     AuditActorType, AuditStatus, BotConfig, BotReportRecord, BotRunRecord, BotRunStatus,
@@ -185,7 +187,7 @@ impl BotManager {
     fn resolve_live_mcp_server_with_secrets(
         &self,
         server_id: &str,
-    ) -> Option<Option<(McpServerConfig, HashMap<String, String>, HashMap<String, String>)>> {
+    ) -> Option<Option<ResolvedMcpServer>> {
         if let Some(ref mgr) = *self.mcp_servers.read().unwrap() {
             return Some(mgr.resolve_server_with_secrets(server_id));
         }
@@ -1849,7 +1851,7 @@ impl BotManager {
                 let status = resp.status().as_u16();
                 let body_text = resp.text().await.unwrap_or_default();
                 let parsed_body = serde_json::from_str::<Value>(&body_text)
-                    .unwrap_or_else(|_| Value::String(body_text));
+                    .unwrap_or(Value::String(body_text));
                 json!({ "status": status, "body": parsed_body })
             }
             BotToolKind::LocalCli => {
@@ -2028,7 +2030,7 @@ impl BotManager {
                         .and_then(|v| v.as_str())
                         .is_some_and(|s| !s.trim().is_empty());
                 if let (Some(tool_name), true) = (mcp_tool_name, has_transport) {
-                    invoke_mcp_tool(&effective_config, tool_name, &input, LOCAL_CLI_TOOL_TIMEOUT)
+                    invoke_mcp_tool(&effective_config, tool_name, input, LOCAL_CLI_TOOL_TIMEOUT)
                         .await
                         .map_err(|err| ControlError::new(ErrorCode::InternalError, err))?
                 } else {

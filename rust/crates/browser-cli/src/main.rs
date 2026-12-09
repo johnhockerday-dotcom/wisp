@@ -500,6 +500,7 @@ pub enum AiAction {
 }
 
 #[derive(Debug, Subcommand)]
+#[allow(clippy::large_enum_variant)]
 pub enum BotAction {
     List,
     Create {
@@ -741,6 +742,7 @@ pub enum ToolAction {
 }
 
 #[derive(Debug, Subcommand)]
+#[allow(clippy::large_enum_variant)]
 pub enum SettingsAction {
     Get,
     Set {
@@ -2308,8 +2310,10 @@ pub async fn execute_cli(cli: Cli) -> ControlResponse<Value> {
                     },
                     None => PasswordGeneratorMode::Random,
                 };
-                let mut opts = PasswordGeneratorOptions::default();
-                opts.mode = parsed_mode;
+                let mut opts = PasswordGeneratorOptions {
+                    mode: parsed_mode,
+                    ..Default::default()
+                };
                 if length.is_some() {
                     opts.length = length;
                 }

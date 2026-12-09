@@ -559,6 +559,7 @@ async fn enforce_action_policy(
     })
 }
 
+#[allow(clippy::too_many_arguments)]
 fn log_request_audit(
     state: &AppState,
     auth: &AuthContext,

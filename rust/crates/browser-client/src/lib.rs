@@ -213,6 +213,7 @@ impl ControlClient {
         self.resolve_connection_for(None, None)
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn request_with_overrides<T: DeserializeOwned>(
         &self,
         method: Method,
@@ -340,6 +341,7 @@ impl ControlClient {
         ControlResponse::err(code, message)
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn request<T: DeserializeOwned>(
         &self,
         method: Method,

@@ -1525,8 +1525,10 @@ async fn call_tool(client: &ControlClient, name: &str, args: &Value) -> Result<V
                 },
                 None => PasswordGeneratorMode::Random,
             };
-            let mut opts = PasswordGeneratorOptions::default();
-            opts.mode = mode;
+            let mut opts = PasswordGeneratorOptions {
+                mode,
+                ..Default::default()
+            };
             if let Some(len) = arg_u32(args, "length") {
                 opts.length = Some(len);
             }

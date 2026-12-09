@@ -66,6 +66,8 @@ fn clean_kv_map(input: HashMap<String, String>) -> HashMap<String, String> {
         .collect()
 }
 
+pub type ResolvedMcpServer = (McpServerConfig, HashMap<String, String>, HashMap<String, String>);
+
 pub struct McpServerManager {
     store_path: PathBuf,
     catalog: Arc<BotCatalog>,
@@ -118,10 +120,7 @@ impl McpServerManager {
         serde_json::from_str::<McpServerSecretBundle>(&raw).unwrap_or_default()
     }
 
-    pub fn resolve_server_with_secrets(
-        &self,
-        id: &str,
-    ) -> Option<(McpServerConfig, HashMap<String, String>, HashMap<String, String>)> {
+    pub fn resolve_server_with_secrets(&self, id: &str) -> Option<ResolvedMcpServer> {
         let server = self.get_server(id)?;
         let bundle = self.load_secret_bundle(id);
         Some((server, bundle.env, bundle.headers))

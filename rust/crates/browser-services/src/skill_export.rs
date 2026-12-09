@@ -815,7 +815,7 @@ fn build_skill_markdown(
     if req.include_cli_reference {
         md.push_str("## CLI Quickstart\n");
         md.push_str("```powershell\n");
-        md.push_str(&format!("$env:AIBROWSER_TOKEN = \"<paste-agent-token>\"\n"));
+        md.push_str("$env:AIBROWSER_TOKEN = \"<paste-agent-token>\"\n");
         md.push_str(&format!("{cli_bin} profiles list\n"));
         md.push_str(&format!("{cli_bin} session open --profile Personal --headless\n"));
         md.push_str(&format!("{cli_bin} navigate --profile Personal --url \"https://example.com\"\n"));

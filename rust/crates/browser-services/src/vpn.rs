@@ -275,12 +275,12 @@ impl VpnManager {
         status: AuditStatus,
         details: Option<Value>,
     ) {
-        let map = details.and_then(|v| match v {
-            Value::Object(m) => Some(m),
+        let map = details.map(|v| match v {
+            Value::Object(m) => m,
             other => {
                 let mut m = Map::new();
                 m.insert("value".to_string(), other);
-                Some(m)
+                m
             }
         });
         if let Ok(mut logger) = audit_logger.lock() {

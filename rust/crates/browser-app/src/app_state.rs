@@ -432,7 +432,9 @@ impl AppState {
         }
         let snapshot = self.get_snapshot(None);
         self.ui
-            .send_fire_and_forget(UiCommand::EmitStateChanged { snapshot });
+            .send_fire_and_forget(UiCommand::EmitStateChanged {
+                snapshot: Box::new(snapshot),
+            });
     }
 
     pub fn sync_vpn_webrtc_guards(&self) {

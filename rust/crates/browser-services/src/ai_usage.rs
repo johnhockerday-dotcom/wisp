@@ -270,11 +270,7 @@ impl AiUsageTracker {
             }
         }
 
-        let avg_latency_ms = if total_requests > 0 {
-            total_latency_ms / total_requests
-        } else {
-            0
-        };
+        let avg_latency_ms = total_latency_ms.checked_div(total_requests).unwrap_or(0);
 
         let provider_quotas =
             self.build_provider_quotas(providers, &tracked_by_provider, &now.to_rfc3339());

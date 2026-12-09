@@ -520,6 +520,7 @@ impl SwarmOrchestrator {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn execute_parallel_fanout(
         &self,
         swarm: &SwarmConfig,
@@ -632,6 +633,7 @@ impl SwarmOrchestrator {
         Ok(outputs.join("\n\n"))
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn execute_sequential_pipeline(
         &self,
         swarm: &SwarmConfig,

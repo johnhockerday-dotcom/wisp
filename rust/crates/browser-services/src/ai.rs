@@ -866,25 +866,27 @@ impl AssistantService {
                         });
                     }
                 } else if cfg.connection_status.is_none() {
-                    cfg.connection_status = Some(if cfg.id == LOCAL_DEMO_PROVIDER_ID {
-                        AiConnectionStatus::Ready
-                    } else if matches!(
-                        cfg.provider,
-                        AiProviderType::SubscriptionClaude
-                            | AiProviderType::SubscriptionChatgpt
-                            | AiProviderType::SubscriptionGemini
-                            | AiProviderType::SubscriptionCustom
-                    ) {
-                        AiConnectionStatus::Ready
-                    } else if !cfg.is_local {
-                        if cfg.has_api_key {
-                            AiConnectionStatus::Connected
+                    cfg.connection_status = Some(
+                        if cfg.id == LOCAL_DEMO_PROVIDER_ID
+                            || matches!(
+                                cfg.provider,
+                                AiProviderType::SubscriptionClaude
+                                    | AiProviderType::SubscriptionChatgpt
+                                    | AiProviderType::SubscriptionGemini
+                                    | AiProviderType::SubscriptionCustom
+                            )
+                        {
+                            AiConnectionStatus::Ready
+                        } else if !cfg.is_local {
+                            if cfg.has_api_key {
+                                AiConnectionStatus::Connected
+                            } else {
+                                AiConnectionStatus::NeedsSetup
+                            }
                         } else {
-                            AiConnectionStatus::NeedsSetup
-                        }
-                    } else {
-                        AiConnectionStatus::Ready
-                    });
+                            AiConnectionStatus::Ready
+                        },
+                    );
                 }
             }
         }
@@ -1192,24 +1194,18 @@ impl AssistantService {
             .collect();
 
         let agy_fut = async move {
-            let Some(bin) = agy_bin else {
-                return None;
-            };
+            let bin = agy_bin?;
             Some(probe_cli_command(&bin, &["models"], Duration::from_secs(5)).await)
         };
         let codex_fut = async move {
-            let Some(bin) = codex_bin else {
-                return None;
-            };
+            let bin = codex_bin?;
             let status_res =
                 probe_cli_command(&bin, &["login", "status"], Duration::from_secs(4)).await;
             let cached_models = discover_codex_models_from_cache();
             Some((status_res, cached_models))
         };
         let claude_fut = async move {
-            let Some(bin) = claude_bin else {
-                return None;
-            };
+            let bin = claude_bin?;
             Some(probe_cli_command(&bin, &["--version"], Duration::from_secs(3)).await)
         };
         let local_fut = async {
