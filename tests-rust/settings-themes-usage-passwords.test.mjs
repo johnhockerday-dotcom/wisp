@@ -1252,7 +1252,7 @@ process.stdin.on('end', () => {
 
       const settingsLightShot = path.join(ARTIFACT_DIR, 'chrome-rust-settings-light.png');
       const aiUsageShot = path.join(ARTIFACT_DIR, 'chrome-rust-ai-usage.png');
-      const passwordsShot = path.join(ARTIFACT_DIR, 'chrome-rust-passwords.png');
+      const vaultUiShot = path.join(ARTIFACT_DIR, 'chrome-rust-vault.png');
       const personasShot = path.join(ARTIFACT_DIR, 'chrome-rust-personas-edit.png');
 
       // 1) Settings -> Appearance -> Fen Mist + Light mode
@@ -1287,9 +1287,9 @@ process.stdin.on('end', () => {
       const okVault = await invokeUiaStepsAndCaptureWindow(
         headed.pid,
         [{ contains: 'Vault', expectButton: 'Filter' }],
-        passwordsShot,
+        vaultUiShot,
       );
-      assert.ok(okVault, 'Expected chrome-rust-passwords.png');
+      assert.ok(okVault, 'Expected chrome-rust-vault.png');
 
       // 4) Bots drawer -> Personas sub-tab
       const okPersonas = await invokeUiaStepsAndCaptureWindow(

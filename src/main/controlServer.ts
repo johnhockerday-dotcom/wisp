@@ -124,11 +124,11 @@ async function readJsonBody(
       throw new Error('JSON body must be an object.');
     }
     return parsed as Record<string, unknown>;
-  } catch (err) {
+  } catch {
     throw new HttpError(
       400,
       ErrorCodes.INVALID_REQUEST,
-      `Invalid JSON body: ${err instanceof Error ? err.message : String(err)}`,
+      'Invalid JSON body',
     );
   }
 }
@@ -586,20 +586,21 @@ export class ControlServer {
     } catch (err) {
       let status = 500;
       let code: ErrorCode = ErrorCodes.INTERNAL_ERROR;
-      let message = err instanceof Error ? err.message : String(err);
+      const auditMessage = err instanceof Error ? err.message : String(err);
+      let clientMessage = 'Internal server error';
       let details: unknown;
 
       if (err instanceof HttpError) {
         status = err.status;
         code = err.code;
-        message = err.message;
+        clientMessage = err.message;
         details = err.details;
       } else if (
         err instanceof BrowserManagerError ||
         err instanceof PageControllerError
       ) {
         code = err.code;
-        message = err.message;
+        clientMessage = err.message;
         details = err.details;
         if (code === ErrorCodes.PROFILE_NOT_FOUND || code === ErrorCodes.TAB_NOT_FOUND) {
           status = 404;
@@ -636,7 +637,7 @@ export class ControlServer {
         errorCode: code,
         details: {
           ...(auditPayload || { method, path: pathname }),
-          error: message,
+          error: auditMessage,
           ...(details !== undefined ? { details } : {}),
         },
       });
@@ -645,7 +646,7 @@ export class ControlServer {
         ok: false,
         error: {
           code,
-          message,
+          message: clientMessage,
           ...(details !== undefined ? { details } : {}),
         },
       });

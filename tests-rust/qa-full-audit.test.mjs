@@ -1851,9 +1851,13 @@ process.stdout.write('QA_CLI_STUB_RECOVERED_OK\\n');
         path.join(PROJECT_ROOT, 'rust', 'crates', 'browser-app', 'ui', 'chrome.html'),
         'utf8',
       );
-      const scriptMatch = chromeHtmlRaw.match(/<script>([\s\S]*?)<\/script>/);
-      assert.ok(scriptMatch, 'Expected <script> block in chrome.html');
-      const helperSnippet = scriptMatch[1].match(/const NON_WEB_DOC_EXTS[\s\S]*?function isWebSearchQuery[\s\S]*?function normalizeUrlInput[\s\S]*?\n\s{8}\}/);
+      const scriptOpen = '<script>';
+      const scriptStart = chromeHtmlRaw.indexOf(scriptOpen);
+      const scriptEnd =
+        scriptStart >= 0 ? chromeHtmlRaw.indexOf('</script>', scriptStart + scriptOpen.length) : -1;
+      assert.ok(scriptStart >= 0 && scriptEnd > scriptStart, 'Expected <script> block in chrome.html');
+      const scriptBody = chromeHtmlRaw.slice(scriptStart + scriptOpen.length, scriptEnd);
+      const helperSnippet = scriptBody.match(/const NON_WEB_DOC_EXTS[\s\S]*?function isWebSearchQuery[\s\S]*?function normalizeUrlInput[\s\S]*?\n\s{8}\}/);
       assert.ok(helperSnippet, 'Expected NON_WEB_DOC_EXTS + isWebSearchQuery + normalizeUrlInput helpers in chrome.html');
       const fnFactory = new Function(`${helperSnippet[0]}; return { isWebSearchQuery, normalizeUrlInput };`);
       const { isWebSearchQuery, normalizeUrlInput } = fnFactory();
